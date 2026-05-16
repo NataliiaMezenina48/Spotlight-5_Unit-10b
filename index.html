@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 5 Unit 10b — Summer Fun</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://cdn.fontsource.com/poppins/400-700.css');
+@import url('https://cdn.fontsource.com/nunito/400-700-900.css');
+* { font-family: 'Nunito', 'Poppins', sans-serif; }
+body { background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%); min-height: 100vh; }
+.bg-summer { background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 40%, #FFF8E1 60%, #FFE0B2 100%); }
+.card-3d { transition: transform 0.3s, box-shadow 0.3s; }
+.card-3d:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.game-card { transition: all 0.3s; cursor: pointer; }
+.game-card:hover { transform: scale(1.05); }
+.game-card.flipped { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.game-card.matched { background: linear-gradient(135deg, #4facfe, #00f2fe); opacity: 0.6; }
+.btn-3d { background: linear-gradient(135deg, #0ea5e9, #06b6d4); color: white; border: none; padding: 12px 24px; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 0 #0284c7, 0 8px 20px rgba(0,0,0,0.2); }
+.btn-3d:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #0284c7, 0 12px 25px rgba(0,0,0,0.3); }
+.btn-3d:active { transform: translateY(2px); box-shadow: 0 3px 0 #0284c7, 0 4px 10px rgba(0,0,0,0.2); }
+.btn-success { background: linear-gradient(135deg, #43e97b, #38f9d7); color: #1a5c2a; box-shadow: 0 6px 0 #2a9d5c, 0 8px 20px rgba(0,0,0,0.2); }
+.btn-danger { background: linear-gradient(135deg, #f5576c, #ff6b6b); color: white; box-shadow: 0 6px 0 #c4405a, 0 8px 20px rgba(0,0,0,0.2); }
+.section-card { background: rgba(255,255,255,0.97); border-radius: 24px; padding: 32px; margin: 24px 0; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+.vocab-img { width: 200px; height: 160px; object-fit: cover; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+.grammar-box { background: linear-gradient(135deg, #ffecd2, #fcb69f); border-radius: 20px; padding: 24px; margin: 16px 0; }
+.can-box { background: linear-gradient(135deg, #a8edea, #fed6e3); border-radius: 20px; padding: 24px; margin: 16px 0; }
+.tab-btn { padding: 12px 24px; border: none; background: rgba(255,255,255,0.5); border-radius: 16px 16px 0 0; font-weight: 700; font-size: 16px; cursor: pointer; transition: all 0.3s; }
+.tab-btn.active { background: white; color: #0ea5e9; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.score-badge { background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 8px 20px; border-radius: 30px; font-weight: 900; font-size: 20px; }
+.quiz-option { padding: 16px 24px; margin: 8px 0; border: 3px solid #e2e8f0; border-radius: 16px; cursor: pointer; transition: all 0.3s; font-weight: 600; font-size: 18px; }
+.quiz-option:hover { border-color: #0ea5e9; background: #f0f9ff; }
+.quiz-option.selected { border-color: #0ea5e9; background: #e0f2fe; }
+.quiz-option.correct-answer { border-color: #22c55e; background: #dcfce7; }
+.quiz-option.wrong-answer { border-color: #ef4444; background: #fee2e2; }
+.fill-input { border: 3px dashed #0ea5e9; border-radius: 12px; padding: 8px 16px; font-size: 20px; font-weight: 700; text-align: center; min-width: 150px; transition: all 0.3s; }
+.fill-input:focus { border-style: solid; outline: none; box-shadow: 0 0 0 4px rgba(14,165,233,0.2); }
+.word-bank-item { background: linear-gradient(135deg, #0ea5e9, #06b6d4); color: white; padding: 10px 20px; border-radius: 12px; margin: 4px; cursor: pointer; font-weight: 700; font-size: 16px; transition: all 0.3s; }
+.word-bank-item:hover { transform: scale(1.1); }
+.word-bank-item.used { opacity: 0.4; pointer-events: none; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate-in { animation: fadeIn 0.5s ease-out; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.bounce { animation: bounce 0.6s ease-in-out; }
+.quick-match-img { width: 180px; height: 140px; object-fit: cover; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.category-zone { min-height: 120px; border: 3px dashed; border-radius: 16px; padding: 12px; transition: all 0.3s; }
+.category-zone.drag-over { background: rgba(14,165,233,0.1); border-style: solid; }
+.placed-word { display: inline-flex; align-items: center; gap: 6px; background: white; border-radius: 10px; padding: 6px 14px; margin: 4px; font-weight: 700; font-size: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.2s; }
+.placed-word:hover { transform: scale(1.05); }
+.placed-word .remove-btn { width: 20px; height: 20px; border-radius: 50%; background: #ef4444; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; border: none; }
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; border-radius: 24px; padding: 32px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #0ea5e9, #06b6d4); border-radius: 4px; }
+.sun { position: fixed; top: -20px; right: -20px; width: 150px; height: 150px; background: radial-gradient(circle, #FDB813 30%, #F59E0B 60%, transparent 70%); border-radius: 50%; z-index: 0; pointer-events: none; }
+</style>
+</head>
+<body class="bg-summer">
+<div class="sun"></div>
+<div class="max-w-7xl mx-auto px-4 py-6 relative z-10">
+
+<!-- HEADER -->
+<div class="text-center mb-8 animate-in">
+<div class="inline-block bg-white/95 rounded-3xl px-8 py-6 shadow-2xl">
+<h1 class="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600 mb-2">Spotlight 5</h1>
+<h2 class="text-3xl md:text-4xl font-bold text-gray-700">Unit 10b — Summer Fun ☀️</h2>
+<p class="text-xl text-gray-500 mt-2">Летние каникулы и развлечения 🏖️</p>
+</div>
+</div>
+
+<!-- NAVIGATION TABS -->
+<div class="flex flex-wrap justify-center gap-2 mb-6 relative z-20">
+<button class="tab-btn active" onclick="showTab('vocab')">📚 Vocabulary</button>
+<button class="tab-btn" onclick="showTab('grammar')">📝 Grammar</button>
+<button class="tab-btn" onclick="showTab('everyday')">💬 Everyday English</button>
+<button class="tab-btn" onclick="showTab('games')">🎮 7 Игр</button>
+<button class="tab-btn" onclick="showTab('reading')">📖 Reading</button>
+<button class="tab-btn" onclick="showTab('extra')">⭐ Extra Tasks</button>
+<button class="tab-btn" onclick="showTab('homework')">📝 Домашнее задание</button>
+</div>
+
+<!-- ==================== VOCABULARY ==================== -->
+<div id="tab-vocab" class="tab-content active">
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-4">🏖️ Vocabulary — Activities & Feelings</h2>
+<p class="text-xl text-center text-gray-600 mb-8">Активности и чувства на летних каникулах!</p>
+
+<!-- Activities Grid -->
+<h3 class="text-2xl font-black text-center text-blue-600 mb-6">🎯 Summer Activities — Летние активности</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-10">
+<div class="card-3d bg-gradient-to-br from-yellow-100 to-orange-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/12451c813-54b5-47a6-9e68-fe4a2abd4afe.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">sunbathing</p>
+<p class="text-lg text-gray-600">загорать</p>
+<p class="text-sm text-yellow-700 font-semibold mt-1">☀️ relaxing</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/14368f354-38f8-4586-b62c-8f59de73d1cf.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">swimming</p>
+<p class="text-lg text-gray-600">плавать</p>
+<p class="text-sm text-blue-700 font-semibold mt-1">💧 fun</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-orange-100 to-red-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/15be58020-1f8a-40e8-98d7-10e01e7ddc6f.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">windsurfing</p>
+<p class="text-lg text-gray-600">виндсёрфинг</p>
+<p class="text-sm text-orange-700 font-semibold mt-1">🌊 exciting</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-green-100 to-emerald-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/12f14e9de-d929-4993-9da6-9c7bdf1f8bdd.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">hiking</p>
+<p class="text-lg text-gray-600">пеший поход</p>
+<p class="text-sm text-green-700 font-semibold mt-1">🏔️ tiring but enjoyable</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-red-100 to-pink-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1d2ba3c1c-51af-47b5-9705-9ba5a12136c3.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">jet skiing</p>
+<p class="text-lg text-gray-600">водные лыжи</p>
+<p class="text-sm text-red-700 font-semibold mt-1">🚤 dangerous</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-teal-100 to-cyan-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/17d6fc0b4-d711-41c1-9a3b-68882e3055c1.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">fishing</p>
+<p class="text-lg text-gray-600">рыбалка</p>
+<p class="text-sm text-teal-700 font-semibold mt-1">🎣 relaxing</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-purple-100 to-indigo-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1ec4128f4-1045-4f21-b01f-95975c235721.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">scuba diving</p>
+<p class="text-lg text-gray-600">дайвинг</p>
+<p class="text-sm text-purple-700 font-semibold mt-1">🤿 exciting</p>
+</div>
+<div class="card-3d bg-gradient-to-br from-sky-100 to-blue-100 rounded-2xl p-4 text-center">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1acb64db4-629f-4258-ad35-60490e13a541.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">sailing</p>
+<p class="text-lg text-gray-600">плавание под парусом</p>
+<p class="text-sm text-sky-700 font-semibold mt-1">⛵ enjoyable</p>
+</div>
+</div>
+<div class="card-3d bg-gradient-to-br from-amber-100 to-yellow-100 rounded-2xl p-4 text-center max-w-md mx-auto">
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1dfb34985-0892-44b2-8030-47d0e446b253.png" class="vocab-img w-full h-44 object-cover rounded-xl mb-3">
+<p class="text-2xl font-black text-gray-800">white water rafting</p>
+<p class="text-lg text-gray-600">рафтинг</p>
+<p class="text-sm text-amber-700 font-semibold mt-1">🚣 dangerous & exciting</p>
+</div>
+
+<!-- Feelings -->
+<h3 class="text-2xl font-black text-center text-purple-600 mb-6 mt-10">😊 Feelings — Чувства и эмоции</h3>
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/180d54e26-d9c7-4e7d-8ea4-9d05eee178bb.png" class="w-64 mx-auto rounded-2xl mb-6 shadow-lg">
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+<div class="bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">🤩</p>
+<p class="text-xl font-black text-gray-800">exciting</p>
+<p class="text-lg text-gray-600">захватывающий</p>
+<p class="text-sm text-gray-500">Описание деятельности</p>
+</div>
+<div class="bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">😌</p>
+<p class="text-xl font-black text-gray-800">relaxing</p>
+<p class="text-lg text-gray-600">расслабляющий</p>
+<p class="text-sm text-gray-500">Описание деятельности</p>
+</div>
+<div class="bg-gradient-to-br from-red-100 to-red-200 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">⚠️</p>
+<p class="text-xl font-black text-gray-800">dangerous</p>
+<p class="text-lg text-gray-600">опасный</p>
+<p class="text-sm text-gray-500">Описание деятельности</p>
+</div>
+<div class="bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">😃</p>
+<p class="text-xl font-black text-gray-800">fun</p>
+<p class="text-lg text-gray-600">весёлый</p>
+<p class="text-sm text-gray-500">Описание деятельности</p>
+</div>
+<div class="bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">😴</p>
+<p class="text-xl font-black text-gray-800">boring</p>
+<p class="text-lg text-gray-600">скучный</p>
+<p class="text-sm text-gray-500">Описание деятельности</p>
+</div>
+<div class="bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">💪</p>
+<p class="text-xl font-black text-gray-800">tiring</p>
+<p class="text-lg text-gray-600">утомительный</p>
+<p class="text-sm text-gray-500">Описание деятельности</p>
+</div>
+</div>
+
+<!-- Feelings with -ed -->
+<h3 class="text-2xl font-black text-center text-indigo-600 mb-6 mt-8">😊 Feelings with -ed — Как мы себя чувствуем</h3>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="bg-gradient-to-br from-yellow-200 to-yellow-300 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">🤩</p>
+<p class="text-xl font-black text-gray-800">excited</p>
+<p class="text-lg text-gray-600">взволнованный</p>
+<p class="text-sm text-gray-500">Описание человека</p>
+</div>
+<div class="bg-gradient-to-br from-green-200 to-green-300 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">😌</p>
+<p class="text-xl font-black text-gray-800">relaxed</p>
+<p class="text-lg text-gray-600">расслабленный</p>
+<p class="text-sm text-gray-500">Описание человека</p>
+</div>
+<div class="bg-gradient-to-br from-orange-200 to-orange-300 rounded-2xl p-4 text-center shadow">
+<p class="text-3xl mb-2">😒</p>
+<p class="text-xl font-black text-gray-800">bored</p>
+<p class="text-lg text-gray-600">скучающий</p>
+<p class="text-sm text-gray-500">Описание человека</p>
+</div>
+</div>
+
+<!-- Suffixes Explanation -->
+<div class="grammar-box mt-8">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Суффиксы -ing и -ed</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<p class="text-xl text-gray-700 mb-4">Суффикс <strong>-ing</strong> описывает <strong>деятельность/вещь</strong>, а суффикс <strong>-ed</strong> описывает <strong>чувства человека</strong>.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-xl font-bold text-blue-700">🏄 -ing (описание деятельности)</p>
+<p class="text-lg text-gray-600 mt-2">Scuba diving is <span class="text-blue-600 font-bold">exciting</span>.</p>
+<p class="text-gray-500">Дайвинг — захватывающий.</p>
+</div>
+<div class="bg-purple-50 rounded-xl p-4">
+<p class="text-xl font-bold text-purple-700">😊 -ed (описание человека)</p>
+<p class="text-lg text-gray-600 mt-2">I am <span class="text-purple-600 font-bold">excited</span>!</p>
+<p class="text-gray-500">Я взволнован!</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- VOCAB QUIZ -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-cyan-600 mb-6">🎯 Quiz: Выбери правильную активность!</h2>
+<div id="vocab-quiz"></div>
+</div>
+
+<!-- FEELINGS QUIZ -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-purple-600 mb-6">😊 Quiz: Feeling — ing или -ed?</h2>
+<div id="feelings-quiz"></div>
+</div>
+</div>
+
+<!-- ==================== GRAMMAR ==================== -->
+<div id="tab-grammar" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-4">📝 Grammar — Future Simple vs be going to</h2>
+<p class="text-xl text-center text-gray-600 mb-6">Два способа говорить о будущем!</p>
+
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1a109ab9a-bf32-419e-a401-ea0cb96fe7be.png" class="w-full max-w-3xl mx-auto rounded-2xl mb-8 shadow-xl">
+
+<!-- EXPLANATION -->
+<div class="grammar-box">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Что такое Future Simple (will)?</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<p class="text-xl text-gray-700 mb-4">Мы используем <strong>will</strong>, когда:</p>
+<div class="space-y-4">
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-xl font-bold text-blue-700">1️⃣ Мгновенные решения (On-the-spot decisions)</p>
+<p class="text-lg text-gray-600 mt-2">"I'm really tired — I <span class="text-blue-600 font-bold">won't play</span> football this afternoon."</p>
+<p class="text-gray-500">Я очень устал — я не буду играть в футбол.</p>
+</div>
+<div class="bg-green-50 rounded-xl p-4">
+<p class="text-xl font-bold text-green-700">2️⃣ Предсказания (Predictions based on what we think)</p>
+<p class="text-lg text-gray-600 mt-2">"Come hiking with me, Joe. It <span class="text-green-600 font-bold">will be</span> really nice!"</p>
+<p class="text-gray-500">Пойдём в поход. Будет очень здорово!</p>
+</div>
+<div class="bg-orange-50 rounded-xl p-4">
+<p class="text-xl font-bold text-orange-700">3️⃣ Просьбы (Requests)</p>
+<p class="text-lg text-gray-600 mt-2">"<span class="text-orange-600 font-bold">Will</span> you help me carry this box?"</p>
+<p class="text-gray-500">Поможешь мне отнести эту коробку?</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- WILL FORMS -->
+<div class="grammar-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Формы will</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner space-y-4">
+<div class="bg-green-50 rounded-xl p-4">
+<p class="text-xl font-bold text-green-700">✅ Affirmative (Утверждение)</p>
+<p class="text-xl mt-2">I/you/he/she/it/we/they <span class="text-green-600 font-bold">will swim</span>.</p>
+<p class="text-gray-500 mt-1">Сокращение: I'll, you'll, he'll, she'll, it'll, we'll, they'll</p>
+</div>
+<div class="bg-red-50 rounded-xl p-4">
+<p class="text-xl font-bold text-red-700">❌ Negative (Отрицание)</p>
+<p class="text-xl mt-2">I/you/he/she/it/we/they <span class="text-red-600 font-bold">will not swim</span>.</p>
+<p class="text-gray-500 mt-1">Сокращение: <strong>won't</strong> (will not = won't)</p>
+</div>
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-xl font-bold text-blue-700">❓ Interrogative (Вопрос)</p>
+<p class="text-xl mt-2"><span class="text-blue-600 font-bold">Will</span> I/you/he/she/it/we/they swim?</p>
+<p class="text-gray-500 mt-1">Short answers: Yes, I will. / No, I won't.</p>
+</div>
+</div>
+</div>
+
+<!-- BE GOING TO -->
+<div class="can-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Что такое be going to?</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<p class="text-xl text-gray-700 mb-4">Мы используем <strong>be going to</strong> для <strong>планов</strong> — того, что мы уже запланировали заранее.</p>
+<div class="space-y-4">
+<div class="bg-purple-50 rounded-xl p-4">
+<p class="text-xl font-bold text-purple-700">📋 Plans (Планы)</p>
+<p class="text-lg text-gray-600 mt-2">"We <span class="text-purple-600 font-bold">are going to go</span> swimming."</p>
+<p class="text-gray-500">Мы собираемся пойти плавать. (Это план!)</p>
+</div>
+<div class="bg-purple-50 rounded-xl p-4">
+<p class="text-xl font-bold text-purple-700">📋 Plans (Планы)</p>
+<p class="text-lg text-gray-600 mt-2">"I <span class="text-purple-600 font-bold">am going to try</span> scuba diving with my dad."</p>
+<p class="text-gray-500">Я собираюсь попробовать дайвинг с папой. (План!)</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- BE GOING TO FORMS -->
+<div class="can-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Формы be going to</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-purple-50 rounded-xl p-4">
+<p class="text-xl font-bold text-gray-800">✅ I → <span class="text-purple-600 font-black">am going to</span></p>
+<p class="text-lg text-gray-600 mt-2">I <span class="text-purple-600 font-bold">am going to swim</span>.</p>
+</div>
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-xl font-bold text-gray-800">✅ he/she/it → <span class="text-blue-600 font-black">is going to</span></p>
+<p class="text-lg text-gray-600 mt-2">She <span class="text-blue-600 font-bold">is going to sail</span>.</p>
+</div>
+<div class="bg-green-50 rounded-xl p-4">
+<p class="text-xl font-bold text-gray-800">✅ you/we/they → <span class="text-green-600 font-black">are going to</span></p>
+<p class="text-lg text-gray-600 mt-2">They <span class="text-green-600 font-bold">are going to hike</span>.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- COMPARISON -->
+<div class="grammar-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 will vs be going to — Сравнение</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-blue-50 rounded-xl p-4 border-l-4 border-blue-500">
+<p class="text-xl font-bold text-blue-700 mb-2">will</p>
+<p class="text-lg text-gray-600">Мгновенные решения</p>
+<p class="text-lg text-gray-600">Предсказания (мнение)</p>
+<p class="text-lg text-gray-600">Просьбы</p>
+<p class="text-sm text-blue-500 mt-2">💡 "I think it <strong>will</strong> rain."</p>
+</div>
+<div class="bg-purple-50 rounded-xl p-4 border-l-4 border-purple-500">
+<p class="text-xl font-bold text-purple-700 mb-2">be going to</p>
+<p class="text-lg text-gray-600">Планы (заранее решено)</p>
+<p class="text-lg text-gray-600">Намерения</p>
+<p class="text-sm text-purple-500 mt-2">💡 "I <strong>am going to</strong> visit Paris next summer."</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- EXAMPLES FROM TEXT -->
+<div class="grammar-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Примеры из текста</h3>
+<div class="space-y-3">
+<div class="bg-white rounded-xl p-4 shadow flex items-center gap-4">
+<span class="text-3xl">💭</span>
+<div>
+<p class="text-xl font-bold text-gray-800">I think I <span class="text-blue-600 font-black">'ll try</span> scuba diving with my dad.</p>
+<p class="text-lg text-gray-500">Мгновенное решение — решил прямо сейчас!</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow flex items-center gap-4">
+<span class="text-3xl">💭</span>
+<div>
+<p class="text-xl font-bold text-gray-800">I think I <span class="text-blue-600 font-black">'ll try</span> jet skiing.</p>
+<p class="text-lg text-gray-500">Мгновенное решение.</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow flex items-center gap-4">
+<span class="text-3xl">📋</span>
+<div>
+<p class="text-xl font-bold text-gray-800">Then, I <span class="text-purple-600 font-black">'ll probably go</span> swimming with my parents.</p>
+<p class="text-lg text-gray-500">Планирует на после обеда.</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow flex items-center gap-4">
+<span class="text-3xl">📋</span>
+<div>
+<p class="text-xl font-bold text-gray-800">I'm sure I <span class="text-purple-600 font-black">'ll be tired</span> after scuba diving!</p>
+<p class="text-lg text-gray-500">Предсказание — он думает, что будет усталым.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- GRAMMAR PRACTICE -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-cyan-600 mb-6">🎯 Practice: will или be going to?</h2>
+<div id="grammar-practice"></div>
+</div>
+
+<!-- GRAMMAR SENTENCE BUILDER -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-cyan-600 mb-6">🔧 Собери предложение!</h2>
+<div id="grammar-sentence-builder"></div>
+</div>
+</div>
+
+<!-- ==================== EVERYDAY ENGLISH ==================== -->
+<div id="tab-everyday" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-4">💬 Everyday English — Приглашения и предложения</h2>
+<p class="text-xl text-center text-gray-600 mb-6">Как пригласить, предложить, согласиться или отказаться</p>
+
+<!-- INVITING BOX -->
+<div class="can-box">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Как пригласить или предложить? (Inviting/Suggesting)</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner space-y-4">
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-xl font-bold text-blue-700">1️⃣ Would you like to...?</p>
+<p class="text-lg text-gray-600 mt-2">"<span class="text-blue-600 font-bold">Would you like to</span> come canoeing with me?"</p>
+<p class="text-gray-500">Хочешь пойти на каноэ со мной?</p>
+</div>
+<div class="bg-green-50 rounded-xl p-4">
+<p class="text-xl font-bold text-green-700">2️⃣ Why don't you...?</p>
+<p class="text-lg text-gray-600 mt-2">"<span class="text-green-600 font-bold">Why don't you</span> come fishing with us?"</p>
+<p class="text-gray-500">Почему бы тебе не пойти на рыбалку с нами?</p>
+</div>
+<div class="bg-orange-50 rounded-xl p-4">
+<p class="text-xl font-bold text-orange-700">3️⃣ Do you want to...?</p>
+<p class="text-lg text-gray-600 mt-2">"<span class="text-orange-600 font-bold">Do you want to</span> come canoeing?"</p>
+<p class="text-gray-500">Хочешь пойти на каноэ?</p>
+</div>
+</div>
+</div>
+
+<!-- ACCEPTING/REFUSING BOX -->
+<div class="can-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Как ответить? (Accepting/Refusing)</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-green-50 rounded-xl p-4">
+<p class="text-xl font-bold text-green-700 mb-3">✅ Принять приглашение</p>
+<div class="space-y-3">
+<p class="text-lg">"<span class="text-green-600 font-bold">Yes, sure!</span>"</p>
+<p class="text-gray-500">Да, конечно!</p>
+<p class="text-lg mt-3">"<span class="text-green-600 font-bold">That sounds great/good!</span>"</p>
+<p class="text-gray-500">Звучит здорово/хорошо!</p>
+</div>
+</div>
+<div class="bg-red-50 rounded-xl p-4">
+<p class="text-xl font-bold text-red-700 mb-3">❌ Отказаться</p>
+<div class="space-y-3">
+<p class="text-lg">"<span class="text-red-600 font-bold">I'm sorry, but I can't.</span>"</p>
+<p class="text-gray-500">Извини, но я не могу.</p>
+<p class="text-lg mt-3">"<span class="text-red-600 font-bold">Actually, I'd rather not.</span>"</p>
+<p class="text-gray-500">На самом деле, я бы не хотел.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- DIALOGUE EXAMPLE -->
+<div class="can-box mt-6">
+<h3 class="text-2xl font-black text-gray-800 mb-4">📌 Диалог из текста</h3>
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/18ec3e1e1-bb1f-4cff-9885-39f3c8d8f2e7.png" class="w-full max-w-2xl mx-auto rounded-2xl mb-4 shadow">
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<div class="space-y-3">
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> Will you have breakfast with me?</p>
+<p class="text-lg"><strong class="text-red-600">Lucy:</strong> Yes, sure! <span class="text-green-600 font-bold">(приняла приглашение)</span></p>
+<hr class="my-2">
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> What about you? <span class="text-gray-500">(предложение)</span></p>
+<p class="text-lg"><strong class="text-red-600">Lucy:</strong> I think I'll try scuba diving with my dad. <span class="text-blue-500 font-bold">(мгновенное решение)</span></p>
+<hr class="my-2">
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> I'll probably go swimming with my parents this afternoon. Do you want to come?</p>
+<p class="text-lg"><strong class="text-red-600">Lucy:</strong> Actually, I'd rather not. I'm sure I'll be tired after scuba diving! <span class="text-red-500 font-bold">(отказ)</span></p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- EVERYDAY ENGLISH PRACTICE -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-cyan-600 mb-6">🎯 Practice: Выбери правильный ответ!</h2>
+<div id="everyday-practice"></div>
+</div>
+</div>
+
+<!-- ==================== 7 GAMES ==================== -->
+<div id="tab-games" class="tab-content">
+<h2 class="text-3xl font-black text-center text-yellow-300 mb-2">🎮 7 Игровых активностей</h2>
+<p class="text-xl text-center text-white mb-6">Прокачай знания летних активностей!</p>
+
+<!-- Game 1: Memory Cards -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-cyan-600 mb-2">🃏 Game 1: Memory Cards</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Найди пары: слово + перевод!</p>
+<div id="memory-game" class="grid grid-cols-4 md:grid-cols-6 gap-3"></div>
+<div class="text-center mt-4">
+<button class="btn-3d" onclick="initMemoryGame()">🔄 Новая игра</button>
+<span class="score-badge ml-4" id="memory-score">Пар: 0/8</span>
+</div>
+</div>
+
+<!-- Game 2: Word Scramble -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-green-600 mb-2">🔤 Game 2: Word Scramble</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Расшифруй слово!</p>
+<div id="scramble-game" class="text-center"></div>
+</div>
+
+<!-- Game 3: Hangman -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-red-600 mb-2">🎨 Game 3: Hangman (Виселица)</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Угадай слово по буквам!</p>
+<div id="hangman-game" class="text-center"></div>
+</div>
+
+<!-- Game 4: Quick Match -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-orange-600 mb-2">⚡ Game 4: Быстрый матч с картинками!</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Соедини слово с картинкой!</p>
+<div id="quickmatch-game" class="text-center"></div>
+</div>
+
+<!-- Game 5: True or False -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-teal-600 mb-2">✅❌ Game 5: True or False</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Правда или ложь?</p>
+<div id="truefalse-game" class="text-center"></div>
+</div>
+
+<!-- Game 6: Feeling Sort -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-purple-600 mb-2">😊 Game 6: Feeling Sort</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Раздели слова на -ing и -ed!</p>
+<div id="feeling-sort-game" class="text-center"></div>
+</div>
+
+<!-- Game 7: Spelling Race -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-indigo-600 mb-2">🏁 Game 7: Spelling Race</h2>
+<p class="text-lg text-center text-gray-500 mb-4">Напиши слово правильно за 60 секунд!</p>
+<div id="spelling-game" class="text-center"></div>
+</div>
+</div>
+
+<!-- ==================== READING ==================== -->
+<div id="tab-reading" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-6">📖 Reading — Dialogue at Pine Bay Hotel</h2>
+
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1a109ab9a-bf32-419e-a401-ea0cb96fe7be.png" class="w-full max-w-3xl mx-auto rounded-2xl mb-6 shadow-xl">
+
+<!-- Dialogue -->
+<div class="bg-gradient-to-r from-cyan-50 to-blue-100 rounded-2xl p-6 mb-6 shadow-lg">
+<h3 class="text-2xl font-black text-cyan-700 mb-4">📜 Диалог: Bill & Lucy</h3>
+<div class="bg-white rounded-xl p-6 shadow-inner">
+<div class="space-y-3">
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> Good morning, Lucy.</p>
+<p class="text-lg"><strong class="text-purple-600">Lucy:</strong> Good morning, Bill. Where are Tony and Steve?</p>
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> They're sailing with their father. Will you have breakfast with me?</p>
+<p class="text-lg"><strong class="text-purple-600">Lucy:</strong> Yes, sure! Now, what are your plans for today?</p>
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> Well, it's difficult. There's so much choice here! What about you?</p>
+<p class="text-lg"><strong class="text-purple-600">Lucy:</strong> I think I'll try scuba diving with my dad.</p>
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> That sounds good. I think I'll try jet skiing. Then, I'll probably go swimming with my parents this afternoon. Do you want to come?</p>
+<p class="text-lg"><strong class="text-purple-600">Lucy:</strong> Actually, I'd rather not. I'm sure I'll be tired after scuba diving!</p>
+<p class="text-lg"><strong class="text-blue-600">Bill:</strong> Don't worry! I'll swim and you can just sunbathe!</p>
+<p class="text-lg"><strong class="text-purple-600">Lucy:</strong> Oh ... OK then!</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Reading Comprehension -->
+<div class="section-card animate-in">
+<h2 class="text-2xl font-black text-center text-cyan-600 mb-6">📖 Reading Comprehension</h2>
+<div id="reading-quiz"></div>
+</div>
+</div>
+
+<!-- ==================== EXTRA TASKS ==================== -->
+<div id="tab-extra" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-yellow-300 mb-6">⭐ Extra Tasks</h2>
+
+<!-- Extra 1: Dialogue -->
+<div class="bg-white rounded-2xl p-6 mb-6 shadow-lg">
+<h3 class="text-xl font-black text-cyan-700 mb-4">💬 Extra 1: Составь диалог о летних планах</h3>
+<div class="bg-cyan-50 rounded-xl p-4">
+<p class="text-lg font-bold text-cyan-700">Используй: Would you like to...? / Why don't you...? / Do you want to...?</p>
+<p class="text-lg text-gray-700 mt-2"><strong>A:</strong> Would you like to go windsurfing with me?</p>
+<p class="text-lg text-gray-700"><strong>B:</strong> That sounds great! When?</p>
+<p class="text-lg text-gray-700"><strong>A:</strong> Tomorrow morning. Do you want to come too?</p>
+<p class="text-lg text-gray-700"><strong>B:</strong> Actually, I'd rather not. I'm going to go hiking.</p>
+</div>
+</div>
+
+<!-- Extra 2: Word Categories -->
+<div class="bg-white rounded-2xl p-6 mb-6 shadow-lg">
+<h3 class="text-xl font-black text-cyan-700 mb-2">📂 Extra 2: Распредели слова по категориям</h3>
+<p class="text-gray-600 mb-4">Кликни на слово, затем выбери категорию.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-lg font-bold text-blue-700 mb-2">🏖️ Activities</p>
+<div id="extra-cat-1" class="min-h-20 bg-white rounded-lg p-3 flex flex-wrap gap-2"></div>
+</div>
+<div class="bg-green-50 rounded-xl p-4">
+<p class="text-lg font-bold text-green-700 mb-2">😊 Feelings (-ing)</p>
+<div id="extra-cat-2" class="min-h-20 bg-white rounded-lg p-3 flex flex-wrap gap-2"></div>
+</div>
+<div class="bg-purple-50 rounded-xl p-4">
+<p class="text-lg font-bold text-purple-700 mb-2">😊 Feelings (-ed)</p>
+<div id="extra-cat-3" class="min-h-20 bg-white rounded-lg p-3 flex flex-wrap gap-2"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-4" id="extra-word-bank"></div>
+<button class="btn-3d" onclick="resetExtraCategories()">🔄 Сбросить</button>
+</div>
+
+<!-- Extra 3: Crossword -->
+<div class="bg-white rounded-2xl p-6 shadow-lg">
+<h3 class="text-xl font-black text-cyan-700 mb-4">🔤 Extra 3: Кроссворд</h3>
+<div id="crossword-game"></div>
+</div>
+</div>
+</div>
+
+<!-- ==================== HOMEWORK ==================== -->
+<div id="tab-homework" class="tab-content">
+<div class="section-card animate-in">
+<h2 class="text-3xl font-black text-center text-cyan-600 mb-2">📝 Домашнее задание</h2>
+<img src="https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1a109ab9a-bf32-419e-a401-ea0cb96fe7be.png" class="w-48 mx-auto mb-6 rounded-xl">
+
+<!-- Level 1 -->
+<div class="bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6 mb-6 shadow-lg border-l-4 border-green-500">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-4xl">⭐</span>
+<h3 class="text-2xl font-black text-green-700">Level 1 — Basic</h3>
+</div>
+<div class="space-y-3 text-lg text-gray-700">
+<p><strong>1.</strong> Выучи 10 новых слов (activities + feelings) с переводом.</p>
+<p><strong>2.</strong> Напиши 5 предложений с <strong>will</strong> о своих планах на лето.</p>
+<p><strong>3.</strong> Напиши 5 предложений с <strong>be going to</strong> о планах семьи.</p>
+<p><strong>4.</strong> Нарисуй свою любимую летнюю активность и подпиши на английском.</p>
+</div>
+</div>
+
+<!-- Level 2 -->
+<div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 mb-6 shadow-lg border-l-4 border-blue-500">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-4xl">⭐⭐</span>
+<h3 class="text-2xl font-black text-blue-700">Level 2 — Intermediate</h3>
+</div>
+<div class="space-y-3 text-lg text-gray-700">
+<p><strong>1.</strong> Составь диалог (8-10 реплик) с другом о летних планах. Используй приглашения и ответы.</p>
+<p><strong>2.</strong> Опиши фотографию с летних каникул (5-7 предложений). Используй: people, feelings, activities.</p>
+<p><strong>3.</strong> Переведи на английский: «Я собираюсь попробовать виндсёрфинг. Ты хочешь пойти со мной? — Да, конечно! Звучит здорово!»</p>
+<p><strong>4.</strong> Сделай постер «My Summer Plans» с картинками и предложениями с will/be going to.</p>
+</div>
+</div>
+
+<!-- Level 3 -->
+<div class="bg-gradient-to-r from-purple-50 to-purple-100 rounded-2xl p-6 shadow-lg border-l-4 border-purple-500">
+<div class="flex items-center gap-3 mb-4">
+<span class="text-4xl">⭐⭐⭐</span>
+<h3 class="text-2xl font-black text-purple-700">Level 3 — Advanced</h3>
+</div>
+<div class="space-y-3 text-lg text-gray-700">
+<p><strong>1.</strong> Напиши сочинение (10-12 предложений) «My Perfect Summer Holiday». Используй: activities, feelings, will, be going to.</p>
+<p><strong>2.</strong> Подготовь презентацию (5 слайдов) о летних активностях в твоём городе. Что можно делать? Что опасно? Что весело?</p>
+<p><strong>3.</strong> Создай диалог в отеле (12+ реплик) между туристом и работником отеля. Используй приглашения, предложения, просьбы.</p>
+<p><strong>4.</strong> Найди 5 фото летних активностей и напиши описание к каждому (3-4 предложения): что происходит, какие чувства, что будет дальше.</p>
+<p><strong>5.</strong> Запиши видео (1-2 минуты) на английском, рассказывая о своих планах на лето.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SCORE TRACKER -->
+<div class="fixed bottom-4 right-4 z-50">
+<div class="bg-white/95 rounded-2xl p-4 shadow-2xl backdrop-blur-sm">
+<p class="text-sm font-bold text-gray-500">Общий счёт:</p>
+<p class="text-3xl font-black text-cyan-600" id="total-score">0</p>
+<p class="text-xs text-gray-400">очков</p>
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="category-modal" class="modal-overlay" style="display:none;" onclick="closeCategoryModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<h3 class="text-2xl font-black text-center text-gray-800 mb-6">Выбери категорию:</h3>
+<p class="text-xl text-center text-cyan-600 font-bold mb-6" id="modal-word-text"></p>
+<div class="grid grid-cols-1 gap-4">
+<button class="btn-3d text-xl py-6" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)" onclick="placeWordInCategory(1)">🏖️ Activities</button>
+<button class="btn-3d text-xl py-6" style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#1a5c2a;box-shadow:0 6px 0 #2a9d5c" onclick="placeWordInCategory(2)">😊 Feelings (-ing)</button>
+<button class="btn-3d text-xl py-6" style="background:linear-gradient(135deg,#a78bfa,#8b5cf6)" onclick="placeWordInCategory(3)">😊 Feelings (-ed)</button>
+</div>
+<button class="btn-3d w-full mt-4" style="background:linear-gradient(135deg,#e2e8f0,#cbd5e1);color:#64748b;box-shadow:0 6px 0 #94a3b8" onclick="closeCategoryModal()">Отмена</button>
+</div>
+</div>
+
+</div>
+
+<script>
+// ==================== GLOBAL STATE ====================
+let totalScore = 0;
+function addScore(points) {
+totalScore += points;
+document.getElementById('total-score').textContent = totalScore;
+const badge = document.getElementById('total-score');
+badge.classList.add('bounce');
+setTimeout(() => badge.classList.remove('bounce'), 600);
+}
+
+// ==================== TAB NAVIGATION ====================
+function showTab(tabId) {
+document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.getElementById('tab-' + tabId).classList.add('active');
+event.target.classList.add('active');
+window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ==================== VOCAB QUIZ ====================
+const vocabQuizData = [
+{ q: "🏖️ Человек лежит на пляже под зонтом", options: ["sunbathing", "swimming", "sailing", "hiking"], correct: 0 },
+{ q: "🏄 Человек стоит на доске с парусом", options: ["sailing", "windsurfing", "jet skiing", "scuba diving"], correct: 1 },
+{ q: "🤿 Человек под водой с аквалангом", options: ["swimming", "windsurfing", "scuba diving", "fishing"], correct: 2 },
+{ q: "🚣 Человек на надувной лодке в бурной реке", options: ["sailing", "jet skiing", "white water rafting", "fishing"], correct: 2 },
+{ q: "🎣 Человек в лодке с удочкой", options: ["fishing", "sailing", "scuba diving", "sunbathing"], correct: 0 },
+{ q: "🏔️ Человек с рюкзаком идёт по тропе", options: ["swimming", "hiking", "jet skiing", "sunbathing"], correct: 1 }
+];
+
+function initVocabQuiz() {
+const container = document.getElementById('vocab-quiz');
+let html = '';
+vocabQuizData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-xl p-4 mb-4 shadow" id="vq-${idx}">
+<p class="text-xl font-bold text-gray-800 mb-3">${idx + 1}. ${item.q}</p>
+<div class="grid grid-cols-2 gap-2">`;
+item.options.forEach((opt, oi) => {
+html += `<div class="quiz-option" onclick="checkVocabQuiz(${idx}, ${oi}, ${item.correct})">${opt}</div>`;
+});
+html += `</div><div class="mt-2 hidden" id="vq-result-${idx}"></div></div>`;
+});
+container.innerHTML = html;
+}
+
+function checkVocabQuiz(idx, selected, correct) {
+const container = document.getElementById('vq-' + idx);
+const options = container.querySelectorAll('.quiz-option');
+options.forEach(o => o.style.pointerEvents = 'none');
+if (selected === correct) {
+options[selected].classList.add('correct-answer');
+document.getElementById('vq-result-' + idx).innerHTML = '<p class="text-green-600 font-bold text-lg">✅ Правильно!</p>';
+addScore(10);
+} else {
+options[selected].classList.add('wrong-answer');
+options[correct].classList.add('correct-answer');
+document.getElementById('vq-result-' + idx).innerHTML = '<p class="text-red-600 font-bold text-lg">❌ Неправильно.</p>';
+}
+document.getElementById('vq-result-' + idx).classList.remove('hidden');
+}
+
+// ==================== FEELINGS QUIZ ====================
+const feelingsQuizData = [
+{ q: "Scuba diving is very ______! (описание активности)", options: ["exciting", "excited"], correct: 0 },
+{ q: "I am so ______ about the trip! (описание человека)", options: ["exciting", "excited"], correct: 1 },
+{ q: "Hiking can be very ______. (описание активности)", options: ["tiring", "tired"], correct: 0 },
+{ q: "After hiking, I am very ______. (описание человека)", options: ["tiring", "tired"], correct: 1 },
+{ q: "The movie was ______. (описание фильма)", options: ["boring", "bored"], correct: 0 },
+{ q: "He is ______ because there's nothing to do. (описание человека)", options: ["boring", "bored"], correct: 1 }
+];
+
+function initFeelingsQuiz() {
+const container = document.getElementById('feelings-quiz');
+let html = '';
+feelingsQuizData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-xl p-4 mb-4 shadow" id="fq-${idx}">
+<p class="text-xl font-bold text-gray-800 mb-3">${idx + 1}. ${item.q}</p>
+<div class="grid grid-cols-2 gap-2">`;
+item.options.forEach((opt, oi) => {
+html += `<div class="quiz-option" onclick="checkFeelingsQuiz(${idx}, ${oi}, ${item.correct})">${opt}</div>`;
+});
+html += `</div><div class="mt-2 hidden" id="fq-result-${idx}"></div></div>`;
+});
+container.innerHTML = html;
+}
+
+function checkFeelingsQuiz(idx, selected, correct) {
+const container = document.getElementById('fq-' + idx);
+const options = container.querySelectorAll('.quiz-option');
+options.forEach(o => o.style.pointerEvents = 'none');
+if (selected === correct) {
+options[selected].classList.add('correct-answer');
+document.getElementById('fq-result-' + idx).innerHTML = '<p class="text-green-600 font-bold text-lg">✅ Правильно!</p>';
+addScore(10);
+} else {
+options[selected].classList.add('wrong-answer');
+options[correct].classList.add('correct-answer');
+document.getElementById('fq-result-' + idx).innerHTML = '<p class="text-red-600 font-bold text-lg">❌ Неправильно.</p>';
+}
+document.getElementById('fq-result-' + idx).classList.remove('hidden');
+}
+
+// ==================== GRAMMAR PRACTICE ====================
+const grammarPracticeData = [
+{ q: "I think I ___ try scuba diving. (мгновенное решение)", answer: "'ll", hint: "will → 'll" },
+{ q: "She ___ go hiking tomorrow. (план)", answer: "is going to", hint: "план → be going to" },
+{ q: "They ___ have a picnic this weekend. (план)", answer: "are going to", hint: "план → be going to" },
+{ q: "I think it ___ rain. (предсказание)", answer: "will", hint: "предсказание → will" },
+{ q: "He ___ probably go swimming. (предсказание)", answer: "'ll", hint: "will → 'll" },
+{ q: "We ___ visit our grandparents next week. (план)", answer: "are going to", hint: "план → be going to" }
+];
+
+function initGrammarPractice() {
+const container = document.getElementById('grammar-practice');
+let html = '';
+grammarPracticeData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-xl p-5 mb-4 shadow" id="gp-${idx}">
+<p class="text-xl font-bold text-gray-800 mb-2">${idx + 1}. ${item.q}</p>
+<p class="text-sm text-blue-500 mb-3">💡 ${item.hint}</p>
+<div class="flex items-center gap-3">
+<input type="text" class="fill-input" id="gp-input-${idx}" placeholder="will / 'll / be going to">
+<button class="btn-3d" onclick="checkGrammarPractice(${idx}, '${item.answer}')">Проверить</button>
+</div>
+<div id="gp-result-${idx}" class="mt-2"></div>
+</div>`;
+});
+container.innerHTML = html;
+}
+
+function checkGrammarPractice(idx, answer) {
+const input = document.getElementById('gp-input-' + idx).value.trim().toLowerCase();
+if (input === answer.toLowerCase()) {
+document.getElementById('gp-result-' + idx).innerHTML = '<p class="text-xl text-green-600 font-bold">✅ Отлично!</p>';
+addScore(10);
+} else {
+document.getElementById('gp-result-' + idx).innerHTML = `<p class="text-xl text-red-600 font-bold">❌ Правильный ответ: <strong>${answer}</strong></p>`;
+}
+}
+
+// ==================== GRAMMAR SENTENCE BUILDER ====================
+const grammarSentenceData = [
+{ words: ['I', "think", "I'll", 'try', 'scuba', 'diving'], answer: "I think I'll try scuba diving" },
+{ words: ['We', 'are', 'going', 'to', 'go', 'swimming'], answer: "We are going to go swimming" },
+{ words: ['Will', 'you', 'have', 'breakfast', 'with', 'me'], answer: "Will you have breakfast with me" },
+{ words: ['She', 'is', 'going', 'to', 'try', 'jet', 'skiing'], answer: "She is going to try jet skiing" },
+{ words: ['It', "won't", 'be', 'dangerous'], answer: "It won't be dangerous" }
+];
+let gsbIdx = 0;
+let gsbSelected = [];
+
+function initGrammarSentenceBuilder() {
+gsbIdx = 0;
+showGrammarSentence();
+}
+
+function showGrammarSentence() {
+if (gsbIdx >= grammarSentenceData.length) {
+document.getElementById('grammar-sentence-builder').innerHTML = '<p class="text-3xl font-black text-green-600">🎉 Все предложения собраны!</p>';
+return;
+}
+const data = grammarSentenceData[gsbIdx];
+const shuffled = [...data.words].sort(() => Math.random() - 0.5);
+gsbSelected = [];
+
+let html = `<p class="text-lg text-gray-500 mb-2">Предложение ${gsbIdx + 1} из ${grammarSentenceData.length}</p>`;
+html += `<div class="min-h-16 bg-cyan-50 rounded-xl p-4 mb-4 flex flex-wrap gap-2" id="gsb-answer">
+<p class="text-gray-400 text-lg">Нажимай на слова в правильном порядке...</p>
+</div>`;
+html += `<div class="flex flex-wrap gap-2 mb-4" id="gsb-words">`;
+shuffled.forEach((w, i) => {
+html += `<button class="word-bank-item" id="gsb-w-${i}" onclick="addGSBWord('${w}', ${i})">${w}</button>`;
+});
+html += `</div>`;
+html += `<button class="btn-3d" onclick="checkGSB()">Проверить</button>`;
+html += `<button class="btn-3d" style="background:linear-gradient(135deg,#43e97b,#38f9d7);color:#1a5c2a;box-shadow:0 6px 0 #2a9d5c" onclick="clearGSB()">🔄 Очистить</button>`;
+html += `<div id="gsb-result" class="mt-4"></div>`;
+document.getElementById('grammar-sentence-builder').innerHTML = html;
+}
+
+function addGSBWord(word, idx) {
+gsbSelected.push(word);
+document.getElementById('gsb-w-' + idx).classList.add('used');
+renderGSBAnswer();
+}
+
+function renderGSBAnswer() {
+const container = document.getElementById('gsb-answer');
+container.innerHTML = gsbSelected.map(w => `<span class="bg-cyan-600 text-white px-4 py-2 rounded-lg font-bold text-xl">${w}</span>`).join('');
+}
+
+function clearGSB() {
+gsbSelected = [];
+document.querySelectorAll('[id^="gsb-w-"]').forEach(el => el.classList.remove('used'));
+document.getElementById('gsb-answer').innerHTML = '<p class="text-gray-400 text-lg">Нажимай на слова...</p>';
+}
+
+function checkGSB() {
+const answer = gsbSelected.join(' ');
+const correct = grammarSentenceData[gsbIdx].answer;
+if (answer.toLowerCase() === correct.toLowerCase()) {
+document.getElementById('gsb-result').innerHTML = '<p class="text-2xl text-green-600 font-bold">✅ Правильно!</p>';
+addScore(15);
+gsbIdx++;
+setTimeout(showGrammarSentence, 1000);
+} else {
+document.getElementById('gsb-result').innerHTML = `<p class="text-2xl text-red-600 font-bold">❌ Правильный ответ: <strong>${correct}</strong></p>`;
+}
+}
+
+// ==================== EVERYDAY ENGLISH PRACTICE ====================
+const everydayPracticeData = [
+{ q: 'A: Would you like to come windsurfing with me?<br>B: _______', options: ["Yes, sure!", "Actually, I'd rather not.", "I'm sorry, but I can't."], correct: 0 },
+{ q: 'A: Why don\'t you come fishing with us?<br>B: _______', options: ["Yes, sure!", "I'm tired.", "That sounds great!"], correct: 2 },
+{ q: 'A: Do you want to come scuba diving?<br>B: _______', options: ["I'm sorry, but I can't.", "Yes, sure!", "No, I don't."], correct: 0 },
+{ q: 'A: Would you like to go hiking?<br>B: _______', options: ["That sounds good!", "I can't swim.", "No, I don't like."], correct: 0 },
+{ q: 'A: Why don\'t you come sailing?<br>B: _______', options: ["Actually, I'd rather not.", "Yes, I do.", "No, I don't want."], correct: 0 }
+];
+
+function initEverydayPractice() {
+const container = document.getElementById('everyday-practice');
+let html = '';
+everydayPracticeData.forEach((item, idx) => {
+html += `<div class="bg-white rounded-xl p-4 mb-4 shadow" id="ep-${idx}">
+<p class="text-xl font-bold text-gray-800 mb-3">${idx + 1}. ${item.q}</p>
+<div class="grid grid-cols-1 gap-2">`;
+item.options.forEach((opt, oi) => {
+html += `<div class="quiz-option" onclick="checkEverydayPractice(${idx}, ${oi}, ${item.correct})">${opt}</div>`;
+});
+html += `</div><div class="mt-2 hidden" id="ep-result-${idx}"></div></div>`;
+});
+container.innerHTML = html;
+}
+
+function checkEverydayPractice(idx, selected, correct) {
+const container = document.getElementById('ep-' + idx);
+const options = container.querySelectorAll('.quiz-option');
+options.forEach(o => o.style.pointerEvents = 'none');
+if (selected === correct) {
+options[selected].classList.add('correct-answer');
+document.getElementById('ep-result-' + idx).innerHTML = '<p class="text-green-600 font-bold text-lg">✅ Правильно!</p>';
+addScore(10);
+} else {
+options[selected].classList.add('wrong-answer');
+options[correct].classList.add('correct-answer');
+document.getElementById('ep-result-' + idx).innerHTML = '<p class="text-red-600 font-bold text-lg">❌ Неправильно.</p>';
+}
+document.getElementById('ep-result-' + idx).classList.remove('hidden');
+}
+
+// ==================== MEMORY GAME ====================
+const memoryWords = [
+{ en: 'sunbathing', ru: 'загорать' },
+{ en: 'windsurfing', ru: 'виндсёрфинг' },
+{ en: 'scuba diving', ru: 'дайвинг' },
+{ en: 'hiking', ru: 'пеший поход' },
+{ en: 'jet skiing', ru: 'водные лыжи' },
+{ en: 'fishing', ru: 'рыбалка' },
+{ en: 'sailing', ru: 'парусный спорт' },
+{ en: 'rafting', ru: 'рафтинг' }
+];
+let memoryCards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+
+function initMemoryGame() {
+matchedPairs = 0;
+flippedCards = [];
+document.getElementById('memory-score').textContent = 'Пар: 0/' + memoryWords.length;
+memoryCards = [];
+memoryWords.forEach((w, i) => {
+memoryCards.push({ id: i * 2, pairId: i, text: w.en, type: 'en' });
+memoryCards.push({ id: i * 2 + 1, pairId: i, text: w.ru, type: 'ru' });
+});
+memoryCards.sort(() => Math.random() - 0.5);
+const container = document.getElementById('memory-game');
+container.innerHTML = memoryCards.map(c => `
+<div class="game-card bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-xl p-4 text-center font-bold text-lg shadow-lg select-none" id="mc-${c.id}" data-pair="${c.pairId}" onclick="flipMemoryCard(${c.id})">
+<span id="mc-text-${c.id}" class="hidden">${c.text}</span>
+<span id="mc-icon-${c.id}">❓</span>
+</div>
+`).join('');
+}
+
+function flipMemoryCard(id) {
+const card = document.getElementById('mc-' + id);
+if (card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) return;
+card.classList.add('flipped');
+card.style.background = 'linear-gradient(135deg, #f093fb, #f5576c)';
+document.getElementById('mc-icon-' + id).classList.add('hidden');
+document.getElementById('mc-text-' + id).classList.remove('hidden');
+flippedCards.push(id);
+if (flippedCards.length === 2) {
+const c1 = document.getElementById('mc-' + flippedCards[0]);
+const c2 = document.getElementById('mc-' + flippedCards[1]);
+if (c1.dataset.pair === c2.dataset.pair) {
+c1.classList.add('matched');
+c2.classList.add('matched');
+matchedPairs++;
+document.getElementById('memory-score').textContent = `Пар: ${matchedPairs}/${memoryWords.length}`;
+addScore(15);
+if (matchedPairs === memoryWords.length) setTimeout(() => alert('🎉 Все пары найдены!'), 300);
+flippedCards = [];
+} else {
+setTimeout(() => {
+c1.classList.remove('flipped');
+c2.classList.remove('flipped');
+c1.style.background = 'linear-gradient(135deg, #0ea5e9, #06b6d4)';
+c2.style.background = 'linear-gradient(135deg, #0ea5e9, #06b6d4)';
+document.getElementById('mc-icon-' + flippedCards[0]).classList.remove('hidden');
+document.getElementById('mc-text-' + flippedCards[0]).classList.add('hidden');
+document.getElementById('mc-icon-' + flippedCards[1]).classList.remove('hidden');
+document.getElementById('mc-text-' + flippedCards[1]).classList.add('hidden');
+flippedCards = [];
+}, 1000);
+}
+}
+}
+
+// ==================== WORD SCRAMBLE ====================
+const scrambleWords = [
+{ word: 'sunbathing', hint: '☀️ Загорать' },
+{ word: 'windsurfing', hint: '🏄 Виндсёрфинг' },
+{ word: 'swimming', hint: '🏊 Плавать' },
+{ word: 'scuba diving', hint: '🤿 Дайвинг' },
+{ word: 'hiking', hint: '🏔️ Пеший поход' },
+{ word: 'fishing', hint: '🎣 Рыбалка' },
+{ word: 'sailing', hint: '⛵ Парусный спорт' },
+{ word: 'dangerous', hint: '⚠️ Опасный' }
+];
+let scrambleIdx = 0;
+
+function initScrambleGame() {
+scrambleIdx = 0;
+showScrambleWord();
+}
+
+function showScrambleWord() {
+if (scrambleIdx >= scrambleWords.length) {
+document.getElementById('scramble-game').innerHTML = '<p class="text-3xl font-black text-green-600">🎉 Все слова разгаданы!</p>';
+return;
+}
+const w = scrambleWords[scrambleIdx];
+const scrambled = w.word.split('').sort(() => Math.random() - 0.5).join(' ');
+document.getElementById('scramble-game').innerHTML = `
+<p class="text-2xl mb-2">${w.hint}</p>
+<p class="text-4xl font-mono font-black text-cyan-600 mb-4 tracking-widest">${scrambled}</p>
+<div class="flex items-center justify-center gap-3">
+<input type="text" id="scramble-input" class="fill-input text-2xl" placeholder="Введи слово..." onkeypress="if(event.key==='Enter')checkScramble()">
+<button class="btn-3d" onclick="checkScramble()">Проверить</button>
+</div>
+<p class="text-lg text-gray-400 mt-4">Слово ${scrambleIdx + 1} из ${scrambleWords.length}</p>
+<div id="scramble-result"></div>
+`;
+document.getElementById('scramble-input').focus();
+}
+
+function checkScramble() {
+const input = document.getElementById('scramble-input').value.trim().toLowerCase();
+if (input === scrambleWords[scrambleIdx].word) {
+document.getElementById('scramble-result').innerHTML = '<p class="text-2xl text-green-600 font-bold mt-2">✅ Правильно!</p>';
+addScore(10);
+scrambleIdx++;
+setTimeout(showScrambleWord, 1000);
+} else {
+document.getElementById('scramble-result').innerHTML = '<p class="text-2xl text-red-600 font-bold mt-2">❌ Попробуй ещё!</p>';
+}
+}
+
+// ==================== HANGMAN ====================
+const hangmanWords = [
+{ word: 'sunbathing', ru: 'загорать' },
+{ word: 'windsurfing', ru: 'виндсёрфинг' },
+{ word: 'swimming', ru: 'плавать' },
+{ word: 'hiking', ru: 'пеший поход' },
+{ word: 'fishing', ru: 'рыбалка' },
+{ word: 'sailing', ru: 'парусный спорт' },
+{ word: 'exciting', ru: 'захватывающий' },
+{ word: 'relaxing', ru: 'расслабляющий' },
+{ word: 'dangerous', ru: 'опасный' },
+{ word: 'rafting', ru: 'рафтинг' }
+];
+let hangmanWord = '';
+let hangmanWordRu = '';
+let hangmanGuessed = [];
+let hangmanErrors = 0;
+const maxErrors = 6;
+
+function initHangman() {
+const pick = hangmanWords[Math.floor(Math.random() * hangmanWords.length)];
+hangmanWord = pick.word;
+hangmanWordRu = pick.ru;
+hangmanGuessed = [];
+hangmanErrors = 0;
+renderHangman();
+}
+
+function renderHangman() {
+const display = hangmanWord.split('').map(l => hangmanGuessed.includes(l) ? l : '_').join(' ');
+const isWin = !display.includes('_');
+const isLose = hangmanErrors >= maxErrors;
+let html = `
+<div class="mb-2"><p class="text-2xl font-bold text-blue-600">🇷🇺 Перевод: <strong>${hangmanWordRu}</strong></p></div>
+<div class="mb-4"><div class="text-6xl font-mono font-black text-cyan-600 tracking-widest">${display}</div></div>
+<div class="text-2xl font-bold text-red-600 mb-4">❌ Ошибки: ${hangmanErrors}/${maxErrors}</div>
+${hangmanErrors > 0 ? `<div class="text-4xl mb-4">${'🔴'.repeat(hangmanErrors)}${'⚪'.repeat(maxErrors - hangmanErrors)}</div>` : ''}
+`;
+if (isWin) {
+html += `<p class="text-3xl font-black text-green-600 mb-4">🎉 Слово: <strong>${hangmanWord}</strong>!</p>`;
+addScore(20);
+} else if (isLose) {
+html += `<p class="text-3xl font-black text-red-600 mb-4">😔 Слово: <strong>${hangmanWord}</strong> (${hangmanWordRu})</p>`;
+} else {
+html += `<div class="flex flex-wrap justify-center gap-2 mb-4">`;
+'abcdefghijklmnopqrstuvwxyz'.split('').forEach(l => {
+const used = hangmanGuessed.includes(l);
+const colorClass = used ? (hangmanWord.includes(l) ? 'bg-green-500' : 'bg-red-500') : 'bg-cyan-500';
+html += `<button class="w-10 h-10 rounded-lg ${colorClass} text-white font-bold text-lg ${used ? 'opacity-50 cursor-not-allowed' : 'hover:scale-110'}" ${used ? 'disabled' : ''} onclick="guessHangman('${l}')">${l}</button>`;
+});
+html += `</div>`;
+}
+if (isWin || isLose) html += `<button class="btn-3d mt-4" onclick="initHangman()">🔄 Новое слово</button>`;
+document.getElementById('hangman-game').innerHTML = html;
+}
+
+function guessHangman(letter) {
+if (hangmanGuessed.includes(letter)) return;
+hangmanGuessed.push(letter);
+if (!hangmanWord.includes(letter)) hangmanErrors++;
+renderHangman();
+}
+
+// ==================== QUICK MATCH ====================
+const quickMatchPairs = [
+{ word: 'sunbathing', ru: 'загорать', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/12451c813-54b5-47a6-9e68-fe4a2abd4afe.png' },
+{ word: 'windsurfing', ru: 'виндсёрфинг', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/15be58020-1f8a-40e8-98d7-10e01e7ddc6f.png' },
+{ word: 'hiking', ru: 'пеший поход', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/12f14e9de-d929-4993-9da6-9c7bdf1f8bdd.png' },
+{ word: 'jet skiing', ru: 'водные лыжи', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1d2ba3c1c-51af-47b5-9705-9ba5a12136c3.png' },
+{ word: 'fishing', ru: 'рыбалка', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/17d6fc0b4-d711-41c1-9a3b-68882e3055c1.png' },
+{ word: 'scuba diving', ru: 'дайвинг', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1ec4128f4-1045-4f21-b01f-95975c235721.png' },
+{ word: 'sailing', ru: 'парусный спорт', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1acb64db4-629f-4258-ad35-60490e13a541.png' },
+{ word: 'white water rafting', ru: 'рафтинг', img: 'https://image.qwenlm.ai/public_source/f5a8659b-f6de-49de-95a8-e486a367ce8d/1dfb34985-0892-44b2-8030-47d0e446b253.png' }
+];
+let quickMatchSelected = null;
+let quickMatchScore = 0;
+
+function initQuickMatch() {
+quickMatchSelected = null;
+quickMatchScore = 0;
+const words = [...quickMatchPairs].sort(() => Math.random() - 0.5);
+const images = [...quickMatchPairs].sort(() => Math.random() - 0.5);
+let html = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">`;
+html += `<div><p class="text-xl font-bold text-cyan-700 mb-3 text-center">📝 Слова</p>`;
+words.forEach((p, i) => {
+html += `<div class="quiz-option text-center mb-2 text-xl font-bold" id="qm-w-${i}" onclick="selectQM('word', ${i}, '${p.word}')">${p.word}<br><span class="text-sm text-gray-500 font-normal">${p.ru}</span></div>`;
+});
+html += `</div>`;
+html += `<div><p class="text-xl font-bold text-blue-700 mb-3 text-center">🖼️ Картинки</p>`;
+images.forEach((p, i) => {
+html += `<div class="quiz-option text-center mb-3 p-1" id="qm-e-${i}" onclick="selectQM('emoji', ${i}, '${p.word}')"><img src="${p.img}" class="quick-match-img mx-auto" alt="${p.word}"></div>`;
+});
+html += `</div></div>`;
+html += `<p class="text-xl font-bold text-center" id="qm-score">Счёт: 0/${quickMatchPairs.length}</p>`;
+document.getElementById('quickmatch-game').innerHTML = html;
+}
+
+function selectQM(type, idx, word) {
+if (!quickMatchSelected) {
+quickMatchSelected = { type, idx, word };
+document.getElementById(`qm-${type === 'word' ? 'w' : 'e'}-${idx}`).classList.add('selected');
+} else {
+if (quickMatchSelected.type === type) {
+document.getElementById(`qm-${type === 'word' ? 'w' : 'e'}-${quickMatchSelected.idx}`).classList.remove('selected');
+quickMatchSelected = { type, idx, word };
+document.getElementById(`qm-${type === 'word' ? 'w' : 'e'}-${idx}`).classList.add('selected');
+return;
+}
+const isMatch = quickMatchSelected.word === word;
+const wIdx = type === 'word' ? idx : quickMatchSelected.idx;
+const eIdx = type === 'emoji' ? idx : quickMatchSelected.idx;
+if (isMatch) {
+document.getElementById(`qm-w-${wIdx}`).classList.add('correct-answer');
+document.getElementById(`qm-e-${eIdx}`).classList.add('correct-answer');
+document.getElementById(`qm-w-${wIdx}`).style.pointerEvents = 'none';
+document.getElementById(`qm-e-${eIdx}`).style.pointerEvents = 'none';
+quickMatchScore++;
+addScore(10);
+} else {
+document.getElementById(`qm-w-${wIdx}`).classList.add('wrong-answer');
+document.getElementById(`qm-e-${eIdx}`).classList.add('wrong-answer');
+setTimeout(() => {
+document.getElementById(`qm-w-${wIdx}`).classList.remove('selected', 'wrong-answer');
+document.getElementById(`qm-e-${eIdx}`).classList.remove('selected', 'wrong-answer');
+}, 500);
+}
+document.getElementById(`qm-${quickMatchSelected.type === 'word' ? 'w' : 'e'}-${quickMatchSelected.idx}`).classList.remove('selected');
+quickMatchSelected = null;
+document.getElementById('qm-score').textContent = `Счёт: ${quickMatchScore}/${quickMatchPairs.length}`;
+if (quickMatchScore === quickMatchPairs.length) setTimeout(() => alert('🎉 Все пары найдены!'), 300);
+}
+}
+
+// ==================== TRUE OR FALSE ====================
+const trueFalseData = [
+{ statement: "Sunbathing is relaxing.", answer: true },
+{ statement: "White water rafting is safe and boring.", answer: false },
+{ statement: "Scuba diving is exciting.", answer: true },
+{ statement: "Hiking is never tiring.", answer: false },
+{ statement: "Jet skiing can be dangerous.", answer: true },
+{ statement: "Fishing is an exciting activity.", answer: false },
+{ statement: "Windsurfing is a water sport.", answer: true },
+{ statement: "Sailing is boring.", answer: false }
+];
+let tfIdx = 0;
+
+function initTrueFalse() {
+tfIdx = 0;
+showTFQuestion();
+}
+
+function showTFQuestion() {
+if (tfIdx >= trueFalseData.length) {
+document.getElementById('truefalse-game').innerHTML = '<p class="text-3xl font-black text-green-600">🎉 Все вопросы пройдены!</p>';
+return;
+}
+const q = trueFalseData[tfIdx];
+document.getElementById('truefalse-game').innerHTML = `
+<p class="text-xl text-gray-500 mb-4">Вопрос ${tfIdx + 1} из ${trueFalseData.length}</p>
+<p class="text-2xl font-bold text-gray-800 mb-6">${q.statement}</p>
+<div class="flex justify-center gap-6">
+<button class="btn-3d btn-success text-2xl px-8 py-4" onclick="checkTF(${q.answer}, true)">✅ True</button>
+<button class="btn-3d btn-danger text-2xl px-8 py-4" onclick="checkTF(${q.answer}, false)">❌ False</button>
+</div>
+<div id="tf-result" class="mt-4"></div>
+`;
+}
+
+function checkTF(correct, selected) {
+if (selected === correct) {
+document.getElementById('tf-result').innerHTML = '<p class="text-2xl font-black text-green-600">✅ Правильно!</p>';
+addScore(10);
+} else {
+document.getElementById('tf-result').innerHTML = `<p class="text-2xl font-black text-red-600">❌ Правильный ответ: ${correct ? 'True' : 'False'}</p>`;
+}
+tfIdx++;
+setTimeout(showTFQuestion, 1200);
+}
+
+// ==================== FEELING SORT GAME ====================
+const feelingSortWords = ['exciting', 'excited', 'relaxing', 'relaxed', 'boring', 'bored', 'tiring', 'tired', 'enjoyable', 'enjoyed'];
+let feelingSortPlaced = {};
+
+function initFeelingSort() {
+feelingSortPlaced = {};
+const shuffled = [...feelingSortWords].sort(() => Math.random() - 0.5);
+document.getElementById('feeling-sort-game').innerHTML = `
+<p class="text-xl text-gray-600 mb-4">Кликни на слово, потом выбери: -ing или -ed</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6" id="fs-bank">
+${shuffled.map(w => `<span class="word-bank-item" id="fs-${w}" onclick="openFeelingModal('${w}')">${w}</span>`).join('')}
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-blue-50 rounded-xl p-4">
+<p class="text-xl font-bold text-blue-700 mb-3">-ing (описание деятельности)</p>
+<div id="fs-ing" class="min-h-20 bg-white rounded-lg p-3 flex flex-wrap gap-2"></div>
+</div>
+<div class="bg-purple-50 rounded-xl p-4">
+<p class="text-xl font-bold text-purple-700 mb-3">-ed (описание человека)</p>
+<div id="fs-ed" class="min-h-20 bg-white rounded-lg p-3 flex flex-wrap gap-2"></div>
+</div>
+</div>
+<div id="fs-modal" class="modal-overlay" style="display:none;" onclick="closeFeelingModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<h3 class="text-2xl font-black text-center text-gray-800 mb-6">Выбери:</h3>
+<p class="text-xl text-center text-cyan-600 font-bold mb-6" id="fs-modal-word"></p>
+<div class="grid grid-cols-1 gap-4">
+<button class="btn-3d text-xl py-6" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)" onclick="placeFeeling('ing')">-ing (деятельность)</button>
+<button class="btn-3d text-xl py-6" style="background:linear-gradient(135deg,#a78bfa,#8b5cf6)" onclick="placeFeeling('ed')">-ed (человек)</button>
+</div>
+</div>
+</div>
+`;
+}
+
+let currentFeelingWord = '';
+
+function openFeelingModal(word) {
+currentFeelingWord = word;
+document.getElementById('fs-modal-word').textContent = `"${word}"`;
+document.getElementById('fs-modal').style.display = 'flex';
+}
+
+function closeFeelingModal(event) {
+if (event && event.target !== event.currentTarget) return;
+document.getElementById('fs-modal').style.display = 'none';
+currentFeelingWord = '';
+}
+
+function placeFeeling(type) {
+const word = currentFeelingWord;
+const correct = word.endsWith('ing') ? 'ing' : 'ed';
+document.getElementById(`fs-${word}`).classList.add('used');
+const zone = document.getElementById(`fs-${type}`);
+const el = document.createElement('div');
+el.className = 'placed-word';
+el.innerHTML = `${word} ${type === correct ? '✅' : '❌'}`;
+zone.appendChild(el);
+if (type === correct) addScore(10);
+document.getElementById('fs-modal').style.display = 'none';
+currentFeelingWord = '';
+}
+
+// ==================== SPELLING RACE ====================
+const spellingWords = ['sunbathing', 'windsurfing', 'scuba diving', 'hiking', 'jet skiing', 'fishing', 'sailing', 'dangerous', 'exciting', 'relaxing'];
+let spellingIdx = 0;
+let spellingTimer = null;
+let spellingTime = 60;
+
+function initSpellingRace() {
+spellingIdx = 0;
+spellingTime = 60;
+if (spellingTimer) clearInterval(spellingTimer);
+showSpellingWord();
+}
+
+function showSpellingWord() {
+if (spellingIdx >= spellingWords.length) {
+clearInterval(spellingTimer);
+document.getElementById('spelling-game').innerHTML = '<p class="text-3xl font-black text-green-600">🎉 Все слова написаны!</p>';
+return;
+}
+const w = spellingWords[spellingIdx];
+document.getElementById('spelling-game').innerHTML = `
+<p class="text-xl text-gray-500 mb-2">Слово ${spellingIdx + 1} из ${spellingWords.length}</p>
+<p class="text-3xl font-black text-cyan-600 mb-2">${w}</p>
+<p class="text-lg text-gray-400 mb-4">Напиши это слово!</p>
+<div class="text-3xl font-black text-red-600 mb-4" id="spelling-timer">⏱️ ${spellingTime}с</div>
+<div class="flex justify-center gap-2 mb-4">
+${w.split('').map((l, i) => `<input type="text" maxlength="1" class="w-12 h-14 text-center text-2xl font-bold border-3 border-cyan-300 rounded-xl" id="sl-${i}" oninput="moveSpellingFocus(${i}, ${w.length})" onkeypress="if(event.key==='Enter')checkSpelling()">`).join('')}
+</div>
+<button class="btn-3d" onclick="checkSpelling()">Проверить</button>
+<p id="spelling-result"></p>
+`;
+document.getElementById('sl-0').focus();
+spellingTimer = setInterval(() => {
+spellingTime--;
+document.getElementById('spelling-timer').textContent = `⏱️ ${spellingTime}с`;
+if (spellingTime <= 0) {
+clearInterval(spellingTimer);
+document.getElementById('spelling-result').innerHTML = '<p class="text-2xl text-red-600 font-bold">⏰ Время вышло!</p>';
+spellingIdx++;
+setTimeout(showSpellingWord, 1500);
+}
+}, 1000);
+}
+
+function moveSpellingFocus(idx, len) { if (idx < len - 1) document.getElementById(`sl-${idx + 1}`).focus(); }
+
+function checkSpelling() {
+const w = spellingWords[spellingIdx];
+const input = Array.from({ length: w.length }, (_, i) => document.getElementById(`sl-${i}`).value.toLowerCase()).join('');
+if (input === w) {
+document.getElementById('spelling-result').innerHTML = '<p class="text-2xl text-green-600 font-bold">✅ Правильно!</p>';
+addScore(15);
+spellingIdx++;
+clearInterval(spellingTimer);
+setTimeout(showSpellingWord, 1000);
+} else {
+document.getElementById('spelling-result').innerHTML = '<p class="text-2xl text-red-600 font-bold">❌ Попробуй ещё!</p>';
+}
+}
+
+// ==================== EXTRA CATEGORIES ====================
+const categoryWords = {
+1: ['sunbathing', 'swimming', 'windsurfing', 'hiking', 'jet skiing', 'fishing', 'scuba diving', 'sailing', 'white water rafting'],
+2: ['exciting', 'relaxing', 'boring', 'fun', 'dangerous', 'tiring', 'enjoyable'],
+3: ['excited', 'relaxed', 'bored', 'tired']
+};
+const allCategoryWords = [];
+Object.keys(categoryWords).forEach(cat => {
+categoryWords[cat].forEach(word => allCategoryWords.push({ word, correctCategory: parseInt(cat) }));
+});
+let placedWords = {};
+let selectedWordForModal = null;
+
+function initExtraCategories() {
+placedWords = {};
+const shuffled = [...allCategoryWords].sort(() => Math.random() - 0.5);
+document.getElementById('extra-word-bank').innerHTML = shuffled.map(w => `<span class="word-bank-item" id="wb-${w.word.replace(/\s+/g, '-')}" onclick="openCategoryModal('${w.word}')">${w.word}</span>`).join('');
+for (let i = 1; i <= 3; i++) document.getElementById(`extra-cat-${i}`).innerHTML = '';
+}
+
+function openCategoryModal(word) {
+selectedWordForModal = word;
+document.getElementById('modal-word-text').textContent = `"${word}"`;
+document.getElementById('category-modal').style.display = 'flex';
+}
+
+function closeCategoryModal(event) {
+if (event && event.target !== event.currentTarget) return;
+document.getElementById('category-modal').style.display = 'none';
+selectedWordForModal = null;
+}
+
+function placeWordInCategory(catId) {
+const word = selectedWordForModal;
+const wordData = allCategoryWords.find(w => w.word === word);
+placedWords[word] = { correctCategory: wordData.correctCategory, placedIn: catId };
+const wbEl = document.getElementById(`wb-${word.replace(/\s+/g, '-')}`);
+if (wbEl) wbEl.classList.add('used');
+const zone = document.getElementById(`extra-cat-${catId}`);
+const el = document.createElement('div');
+el.className = 'placed-word';
+el.innerHTML = `${word} <button class="remove-btn" onclick="removePlacedWord('${word}', ${catId})">✕</button>`;
+zone.appendChild(el);
+if (catId === wordData.correctCategory) addScore(10);
+document.getElementById('category-modal').style.display = 'none';
+selectedWordForModal = null;
+}
+
+function removePlacedWord(word, catId) {
+delete placedWords[word];
+const el = document.getElementById(`placed-${word.replace(/\s+/g, '-')}-${catId}`);
+if (el) el.remove();
+const wbEl = document.getElementById(`wb-${word.replace(/\s+/g, '-')}`);
+if (wbEl) wbEl.classList.remove('used');
+}
+
+function resetExtraCategories() {
+placedWords = {};
+const shuffled = [...allCategoryWords].sort(() => Math.random() - 0.5);
+document.getElementById('extra-word-bank').innerHTML = shuffled.map(w => `<span class="word-bank-item" id="wb-${w.word.replace(/\s+/g, '-')}" onclick="openCategoryModal('${w.word}')">${w.word}</span>`).join('');
+for (let i = 1; i <= 3; i++) document.getElementById(`extra-cat-${i}`).innerHTML = '';
+}
+
+// ==================== CROSSWORD ====================
+function initCrossword() {
+const clues = [
+{ clue: "Лежать на пляже под солнцем", answer: "SUNBATHING", dir: "across" },
+{ clue: "Спорт с доской и парусом", answer: "WINDSURFING", dir: "across" },
+{ clue: "Подводное плавание с аквалангом", answer: "SCUBA DIVING", dir: "across" },
+{ clue: "Пеший поход в горы", answer: "HIKING", dir: "across" }
+];
+let html = `<div class="space-y-4">`;
+clues.forEach((c, i) => {
+html += `<div class="bg-white rounded-xl p-4 shadow">
+<p class="text-lg font-bold text-gray-700 mb-2">${i + 1}. ${c.clue}</p>
+<div class="flex gap-1 flex-wrap">
+${c.answer.split('').map((l, j) => `<input type="text" maxlength="1" class="w-10 h-12 text-center text-xl font-bold border-2 border-cyan-300 rounded-lg uppercase" id="cw-${i}-${j}" oninput="moveCW(${i}, ${j}, ${c.answer.length})">`).join('')}
+</div>
+<button class="btn-3d mt-2 text-sm" onclick="checkCrossword(${i}, '${c.answer}')">Проверить</button>
+<span id="cw-r-${i}"></span>
+</div>`;
+});
+html += `</div>`;
+document.getElementById('crossword-game').innerHTML = html;
+}
+
+function moveCW(row, col, len) { if (col < len - 1) document.getElementById(`cw-${row}-${col + 1}`).focus(); }
+
+function checkCrossword(row, answer) {
+const input = Array.from({ length: answer.length }, (_, i) => document.getElementById(`cw-${row}-${i}`).value.toUpperCase()).join('');
+if (input === answer) { document.getElementById(`cw-r-${row}`).innerHTML = '<span class="text-green-600 font-bold ml-2">✅</span>'; addScore(10); }
+else { document.getElementById(`cw-r-${row}`).innerHTML = '<span class="text-red-600 font-bold ml-2">❌</span>'; }
+}
+
+// ==================== READING QUIZ ====================
+function initReadingQuiz() {
+document.getElementById('reading-quiz').innerHTML = `
+<div class="space-y-4">
+<div class="bg-white rounded-xl p-4 shadow">
+<p class="text-lg font-bold mb-2">1. Where are Tony and Steve?</p>
+<div class="flex gap-3 flex-wrap">
+<button class="btn-3d" onclick="checkReadingQ(this, 'B')">They're sailing</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'A')">They're hiking</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'C')">They're swimming</button>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow">
+<p class="text-lg font-bold mb-2">2. What will Lucy try with her dad?</p>
+<div class="flex gap-3 flex-wrap">
+<button class="btn-3d" onclick="checkReadingQ(this, 'C')">Scuba diving</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'A')">Jet skiing</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'B')">Windsurfing</button>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow">
+<p class="text-lg font-bold mb-2">3. What will Bill probably do in the afternoon?</p>
+<div class="flex gap-3 flex-wrap">
+<button class="btn-3d" onclick="checkReadingQ(this, 'B')">Go swimming with his parents</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'A')">Go hiking</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'C')">Go sailing</button>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow">
+<p class="text-lg font-bold mb-2">4. Why doesn't Lucy want to go swimming?</p>
+<div class="flex gap-3 flex-wrap">
+<button class="btn-3d" onclick="checkReadingQ(this, 'C')">She'll be tired after scuba diving</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'A')">She can't swim</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'B')">She doesn't like water</button>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 shadow">
+<p class="text-lg font-bold mb-2">5. What does Bill suggest Lucy do?</p>
+<div class="flex gap-3 flex-wrap">
+<button class="btn-3d" onclick="checkReadingQ(this, 'B')">She can just sunbathe</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'A')">She can go hiking</button>
+<button class="btn-3d" onclick="checkReadingQ(this, 'C')">She can go sailing</button>
+</div>
+</div>
+</div>
+`;
+}
+
+function checkReadingQ(btn, correct) {
+const parent = btn.parentElement;
+parent.querySelectorAll('.btn-3d').forEach(b => b.style.pointerEvents = 'none');
+if (btn.textContent.includes(correct)) { btn.classList.add('btn-success'); addScore(10); }
+else { btn.classList.add('btn-danger'); parent.querySelectorAll('.btn-3d').forEach(b => { if (b.textContent.includes(correct)) b.classList.add('btn-success'); }); }
+}
+
+// ==================== INIT ALL ====================
+function initAll() {
+initVocabQuiz();
+initFeelingsQuiz();
+initGrammarPractice();
+initGrammarSentenceBuilder();
+initEverydayPractice();
+initMemoryGame();
+initScrambleGame();
+initHangman();
+initQuickMatch();
+initTrueFalse();
+initFeelingSort();
+initSpellingRace();
+initReadingQuiz();
+initExtraCategories();
+initCrossword();
+}
+
+window.addEventListener('DOMContentLoaded', initAll);
+</script>
+</body>
+</html>
+
